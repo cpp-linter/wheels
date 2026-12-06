@@ -63,7 +63,6 @@ update-command = 'python hatch_build.py update "$VERSION"'
 # The binaries on their own go into the GitHub release next to the wheels,
 # with their SHA256SUMS and build records.
 release-files-command = "python hatch_build.py release-files release"
-moved-from = "cpp-linter/include-what-you-use-wheel"
 
 # Upstream publishes source code only: iwyu_build.py builds IWYU on each
 # platform's own runner, about an hour each, before the wheels are built. The
