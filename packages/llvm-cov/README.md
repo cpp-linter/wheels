@@ -57,7 +57,7 @@ on Windows), with no Python wrapper in between.
 |----------|-------------|-----------|
 | **Linux** (glibc 2.17+ and musl) | x86_64 | `manylinux_2_17_x86_64.manylinux2014_x86_64.musllinux_1_1_x86_64` |
 | **Linux** (glibc 2.17+ and musl) | aarch64 | `manylinux_2_17_aarch64.manylinux2014_aarch64.musllinux_1_1_aarch64` |
-| **macOS** 15+ | Intel (x86_64) | `macosx_15_0_x86_64` |
+| **macOS** 11+ | Intel (x86_64) | `macosx_11_0_x86_64` |
 | **macOS** 11+ | Apple Silicon (arm64) | `macosx_11_0_arm64` |
 | **Windows** | x86_64 | `win_amd64` |
 | **Windows** | ARM64 | `win_arm64` |
