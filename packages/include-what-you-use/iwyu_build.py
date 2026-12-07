@@ -71,13 +71,30 @@ LINUX_ARGS = [
     "-DCMAKE_CXX_FLAGS=-s -flto",
 ]
 
+# The oldest macOS the binaries run on. The binary must declare it as its
+# minimum version, or macOS refuses to start it on older systems.
+MACOS_DEPLOYMENT_TARGET = "11.0"
+
 MACOS_ARGS = [
     (
         "-DCMAKE_CXX_FLAGS=-static-libgcc -static-libstdc++ -flto "
         "-ffunction-sections -fdata-sections"
     ),
     "-DCMAKE_EXE_LINKER_FLAGS=-Wl,-dead_strip",
-    "-DCMAKE_OSX_DEPLOYMENT_TARGET=11.0",
+    f"-DCMAKE_OSX_DEPLOYMENT_TARGET={MACOS_DEPLOYMENT_TARGET}",
+    # CMake passes the target to GCC as -mmacosx-version-min, and the SDK as
+    # -isysroot, only when it finds these options in the output of
+    # `gcc -v --help`. It does not find them in Homebrew's GCC on Intel Macs,
+    # so the linker took the macOS of the build machine as the minimum.
+    # Naming the options skips that check.
+    *(
+        arg
+        for lang in ("C", "CXX")
+        for arg in (
+            f"-DCMAKE_{lang}_OSX_DEPLOYMENT_TARGET_FLAG=-mmacosx-version-min=",
+            f"-DCMAKE_{lang}_SYSROOT_FLAG=-isysroot",
+        )
+    ),
 ]
 
 WINDOWS_ARGS = [
@@ -269,8 +286,34 @@ def pe_imports(path: Path) -> list[str]:
     return dlls
 
 
+def macos_min_version(path: Path) -> str:
+    """Return the minimum macOS version that the executable *path* declares."""
+    with open(path, "rb") as fh:
+        # mach_header_64: magic, cputype, cpusubtype, filetype, ncmds,
+        # sizeofcmds, flags, reserved; the load commands follow.
+        magic, _, _, _, ncmds, sizeofcmds = struct.unpack_from("<IiiIII", fh.read(32))
+        if magic != 0xFEEDFACF:
+            raise SystemExit(f"{path} is not a 64-bit Mach-O file")
+        commands = fh.read(sizeofcmds)
+    offset = 0
+    for _ in range(ncmds):
+        cmd, size = struct.unpack_from("<II", commands, offset)
+        if cmd == 0x32:  # LC_BUILD_VERSION: platform, minos, sdk
+            (version,) = struct.unpack_from("<I", commands, offset + 12)
+            break
+        if cmd == 0x24:  # LC_VERSION_MIN_MACOSX: version, sdk
+            (version,) = struct.unpack_from("<I", commands, offset + 8)
+            break
+        offset += size
+    else:
+        raise SystemExit(f"{path} declares no minimum macOS version")
+    major, minor, patch = version >> 16, (version >> 8) & 0xFF, version & 0xFF
+    return f"{major}.{minor}" + (f".{patch}" if patch else "")
+
+
 def check_dependencies(exe: Path, platform: str) -> None:
-    """Fail if *exe* needs a shared library that a clean machine may lack."""
+    """Fail if *exe* needs a shared library that a clean machine may lack or,
+    on macOS, a newer macOS than MACOS_DEPLOYMENT_TARGET."""
     if platform.startswith("windows"):
         deps = pe_imports(exe)
         bad = [d for d in deps if d.lower().startswith(WINDOWS_RUNTIME_DLL_PREFIXES)]
@@ -278,12 +321,16 @@ def check_dependencies(exe: Path, platform: str) -> None:
         output = subprocess.check_output(["otool", "-L", str(exe)], text=True)
         deps = [line.split()[0] for line in output.splitlines() if line[:1] == "\t"]
         bad = [d for d in deps if not d.startswith(MACOS_SYSTEM_LIBRARY_DIRS)]
+        minimum = macos_min_version(exe)
+        print(f"{exe.name}: needs macOS {minimum}")
+        if minimum != MACOS_DEPLOYMENT_TARGET:
+            bad.append(f"macOS {minimum} (not {MACOS_DEPLOYMENT_TARGET})")
     else:
         interpreter = elf_interpreter(exe)
         deps = bad = [interpreter] if interpreter else []
     print(f"{exe.name}: {', '.join(deps) or 'no shared libraries'}")
     if bad:
-        raise SystemExit(f"{exe.name} needs libraries a clean machine may lack: {', '.join(bad)}")
+        raise SystemExit(f"{exe.name} may not run on a clean machine: {', '.join(bad)}")
 
 
 # --- build -----------------------------------------------------------------
