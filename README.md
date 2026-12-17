@@ -16,25 +16,25 @@ clangd --version
 **LLVM tools**, repackaged unchanged from the
 [static binaries](https://github.com/cpp-linter/clang-tools-static-binaries):
 
-| Package | Tools | |
+| Package | PyPI&nbsp;version | Tools |
 | --- | --- | --- |
-| [clang-apply-replacements](packages/clang-apply-replacements) | clang-apply-replacements | [![PyPI](https://img.shields.io/pypi/v/clang-apply-replacements?label=&labelColor=454a63&color=007ec6)](https://pypi.org/project/clang-apply-replacements/) |
-| [clang-include-cleaner](packages/clang-include-cleaner) | clang-include-cleaner | [![PyPI](https://img.shields.io/pypi/v/clang-include-cleaner?label=&labelColor=454a63&color=007ec6)](https://pypi.org/project/clang-include-cleaner/) |
-| [clangd-bin](packages/clangd-bin) | clangd | [![PyPI](https://img.shields.io/pypi/v/clangd-bin?label=&labelColor=454a63&color=007ec6)](https://pypi.org/project/clangd-bin/) |
-| [llvm-cov](packages/llvm-cov) | llvm-cov, llvm-profdata | [![PyPI](https://img.shields.io/pypi/v/llvm-cov?label=&labelColor=454a63&color=007ec6)](https://pypi.org/project/llvm-cov/) |
+| [clang-apply-replacements](packages/clang-apply-replacements) | <a href="https://pypi.org/project/clang-apply-replacements/"><img src="https://img.shields.io/pypi/v/clang-apply-replacements?labelColor=454a63&color=007ec6" alt="PyPI"></a> | clang-apply-replacements |
+| [clang-include-cleaner](packages/clang-include-cleaner) | <a href="https://pypi.org/project/clang-include-cleaner/"><img src="https://img.shields.io/pypi/v/clang-include-cleaner?labelColor=454a63&color=007ec6" alt="PyPI"></a> | clang-include-cleaner |
+| [clangd-bin](packages/clangd-bin) | <a href="https://pypi.org/project/clangd-bin/"><img src="https://img.shields.io/pypi/v/clangd-bin?labelColor=454a63&color=007ec6" alt="PyPI"></a> | clangd |
+| [llvm-cov](packages/llvm-cov) | <a href="https://pypi.org/project/llvm-cov/"><img src="https://img.shields.io/pypi/v/llvm-cov?labelColor=454a63&color=007ec6" alt="PyPI"></a> | llvm-cov, llvm-profdata |
 
 **Other tools**:
 
-| Package | Tools | |
+| Package | PyPI&nbsp;version | Tools |
 | --- | --- | --- |
-| [ccache-bin](packages/ccache-bin) | ccache | [![PyPI](https://img.shields.io/pypi/v/ccache-bin?label=&labelColor=454a63&color=007ec6)](https://pypi.org/project/ccache-bin/) |
-| [include-what-you-use](packages/include-what-you-use) | include-what-you-use, iwyu_tool.py, fix_includes.py | [![PyPI](https://img.shields.io/pypi/v/include-what-you-use?label=&labelColor=454a63&color=007ec6)](https://pypi.org/project/include-what-you-use/) |
+| [ccache-bin](packages/ccache-bin) | <a href="https://pypi.org/project/ccache-bin/"><img src="https://img.shields.io/pypi/v/ccache-bin?labelColor=454a63&color=007ec6" alt="PyPI"></a> | ccache |
+| [include-what-you-use](packages/include-what-you-use) | <a href="https://pypi.org/project/include-what-you-use/"><img src="https://img.shields.io/pypi/v/include-what-you-use?labelColor=454a63&color=007ec6" alt="PyPI"></a> | include-what-you-use, iwyu_tool.py, fix_includes.py |
 
 **Build tooling**:
 
-| Package | What it is | |
+| Package | PyPI&nbsp;version | What it is |
 | --- | --- | --- |
-| [hatch-prebuilt](packages/hatch-prebuilt) | The hatchling plugin that builds every wheel here from prebuilt binaries | [![PyPI](https://img.shields.io/pypi/v/hatch-prebuilt?label=&labelColor=454a63&color=007ec6)](https://pypi.org/project/hatch-prebuilt/) |
+| [hatch-prebuilt](packages/hatch-prebuilt) | <a href="https://pypi.org/project/hatch-prebuilt/"><img src="https://img.shields.io/pypi/v/hatch-prebuilt?labelColor=454a63&color=007ec6" alt="PyPI"></a> | The hatchling plugin that builds every wheel here from prebuilt binaries |
 
 Each package's releases are tagged `<package>-v<version>`: see
 [the releases of clangd-bin](https://github.com/cpp-linter/wheels/releases?q=clangd-bin), for
