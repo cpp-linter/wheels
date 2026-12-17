@@ -4,6 +4,31 @@
     "clang-include-cleaner"
   ],
   "versions": {
+    "23.1.8": {
+      "tag": "llvm-23.1.8",
+      "license": "4a3325224ec2c86de08cf6f9320f1c95a6de061e45b53841df8fcab755d77341c27e0e064e4330d096b413c4fbb5310362b2f6c9b5c60e907bdceb2ff9b956d0",
+      "resource_headers": "99b725d043e1e999e0c7673d27b75d08fcf1612659eb94f89ad07d05a71916ff1eae0b470a96acf81fa8583c1c692244d9714b458b92ce97fe6f535e88b30f5b",
+      "files": {
+        "linux-amd64": {
+          "clang-include-cleaner": "6b3d9a2d36586d9b1fd68fc1ecf6ed2d0074a2524db81776f8a48104fa1759536ac4955537618ede39e91424fc30f8712ee0adbb5566730139221003b9513613"
+        },
+        "linux-arm64": {
+          "clang-include-cleaner": "6b2f556c8ad7be15933b461c55ad0fc4028e660dea9554ffdf940f7e6bc106a77dc71b1218639f0c02594ab9c4edb8dc4985deaa161592291bf34e34ae1863a7"
+        },
+        "macos-amd64": {
+          "clang-include-cleaner": "12893e567a316d14fc6aad7401e8524a5ba97cfc9f03a21ca3ba94f74b53be9b21cf124e14ef8bc2eb0146829b73642869a1732719a378e42c99a6030335c85a"
+        },
+        "macos-arm64": {
+          "clang-include-cleaner": "c8efd18a8100923465e36c9f47b8eec2655a1cdb17d5e4b044c31e01f1c785f2aba3148daa6fad7b6e5e50f0da8f73c57a917888c5c6bd66d125b9f59643cc1d"
+        },
+        "windows-amd64": {
+          "clang-include-cleaner": "832c5c504d1b345088454e2110b58e1c6bddeb65750628801a2463e2bd2e3bfa1f08a377a1f9f1d57291f0bee48fd17ef3ac797a317670de5d97a9583bd57b92"
+        },
+        "windows-arm64": {
+          "clang-include-cleaner": "7bbbdaa51cea1c574bf9419979e6fec6a86ee99d09335cc1f277baefb5c86107fb50ccce0a82058006f14a9b32abe83e759397d48c8520b8ac4f7454bc310432"
+        }
+      }
+    },
     "23.1.7": {
       "tag": "llvm-23.1.7",
       "license": "4a3325224ec2c86de08cf6f9320f1c95a6de061e45b53841df8fcab755d77341c27e0e064e4330d096b413c4fbb5310362b2f6c9b5c60e907bdceb2ff9b956d0",
