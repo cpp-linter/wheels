@@ -4,6 +4,31 @@
     "clangd"
   ],
   "versions": {
+    "23.1.8": {
+      "tag": "llvm-23.1.8",
+      "license": "4a3325224ec2c86de08cf6f9320f1c95a6de061e45b53841df8fcab755d77341c27e0e064e4330d096b413c4fbb5310362b2f6c9b5c60e907bdceb2ff9b956d0",
+      "resource_headers": "99b725d043e1e999e0c7673d27b75d08fcf1612659eb94f89ad07d05a71916ff1eae0b470a96acf81fa8583c1c692244d9714b458b92ce97fe6f535e88b30f5b",
+      "files": {
+        "linux-amd64": {
+          "clangd": "9d3620ec55c872af068c5ac132b40c9ceee3b2ce7e4e278fc0f1a2f9ff8fe0835beca82baf6fe245550e4a4f1ec62ab4eb8c8bfad4daa4fac01f9b59ff904a92"
+        },
+        "linux-arm64": {
+          "clangd": "55678c3e57428f5b3b1aca3a9e68d4081aab3ad42e777719284789b131297f37592b6eb1bdb476ee4003c25ba1441894b183359ce83b4ee2cc9efc5bb5229349"
+        },
+        "macos-amd64": {
+          "clangd": "997e2959674fc19ef5ab0b5780275e24daff98923711798b2e0ae06995abac1d9a0c3fa2f0795c1e6b79259b39a7cefe661d7dc6fc3c7f3baee99e74501f2490"
+        },
+        "macos-arm64": {
+          "clangd": "371ce5f7582bd7fb88d77443ef337a100033f17d7e2e4561ca44ce3b6da2360ebd8ebf6af023a43335e5d29abec9d163df2499a9726fb53c01d74fbca39c827f"
+        },
+        "windows-amd64": {
+          "clangd": "f252a158c0abea2069e9f5f408d193102c817d66c8854cdfea021d08bb6f715db840e823f300aa551a01a8ac8cd48712b51931960dd72e10dda2cb5b9e90c94f"
+        },
+        "windows-arm64": {
+          "clangd": "c2b5cc83bba967ef488aeb08b1013fad04197c09d86f1cce607b5e549c90f06fd60acd1e48f1661edf2fbc87e07f41ac4edfdaedea937452cc60323c248d5e37"
+        }
+      }
+    },
     "23.1.7": {
       "tag": "llvm-23.1.7",
       "license": "4a3325224ec2c86de08cf6f9320f1c95a6de061e45b53841df8fcab755d77341c27e0e064e4330d096b413c4fbb5310362b2f6c9b5c60e907bdceb2ff9b956d0",

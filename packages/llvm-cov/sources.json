@@ -5,6 +5,36 @@
     "llvm-profdata"
   ],
   "versions": {
+    "23.1.8": {
+      "tag": "llvm-23.1.8",
+      "license": "4a3325224ec2c86de08cf6f9320f1c95a6de061e45b53841df8fcab755d77341c27e0e064e4330d096b413c4fbb5310362b2f6c9b5c60e907bdceb2ff9b956d0",
+      "files": {
+        "linux-amd64": {
+          "llvm-cov": "a6b1dbdc7818df0a7d6de0961301087896198765d5782a5cb42cc4be2ec936bebf69112055dc7814471e56a47d8a1061297215e4321d92813064691e69873650",
+          "llvm-profdata": "ff850fc404fcd4ffe082ab0931d66c906a9b090152be40004ad73c1648a0118dead897e6cf04c11b9bf1cc29769456b896167e2e30603a4b0394fb16490a77d5"
+        },
+        "linux-arm64": {
+          "llvm-cov": "78a5a2ff9fce1e7aaf6fed1c1c2edd85f945597173ee579e45d7ec8540c957de746e9e5b204c3e3a0490ce05d9d749845af4b86889b4c2dd016aefd36944a262",
+          "llvm-profdata": "ecdc39a7ff3f5318f05c6fe5b578135c92fa953e7c194a2595b8b7b17ca054496d2ffea3c8da49e905f52651ed57b00feccd40a47f8efba41d2cf66be318fa11"
+        },
+        "macos-amd64": {
+          "llvm-cov": "2bb7762c6ada488df5b3b16cc1dcf765500276d84320ac4b6a803661cff642e813c32888aedef38432379000c4f0307329b57cff7a9c45d9f42420a5ac93b867",
+          "llvm-profdata": "09d2f7421babbe62fab4367934cb913878b35f9023152f7199015b0c6c7b61d902df0670be447716dd82700e0d8df8941bae19be601de8f45ca3dc82a1de5ba9"
+        },
+        "macos-arm64": {
+          "llvm-cov": "0f3eee9c5fa9cbd540592bd612c7bca8ce6ca9b231fd53f5b6bff2946f6ff258a02251ec0af9ce5924550d9c60a9163b752242c20fc5a8f8b54d011a70065ac7",
+          "llvm-profdata": "9a145527f3e4a585cbdcc751641c46ba824a3396a7b63e0bee1cd5e9cf0c7997563c5326fd18c862d4e41d0397c4072623183e4f139757592951ca7ea0adcc2b"
+        },
+        "windows-amd64": {
+          "llvm-cov": "f3f91c94e8b974a6fa32815f58329507d753ccf08c7e15231a6f7b6f7b62eb5c252d7d6882d6a18557715f4a711cb2c9544c7a6c76fe306606cf88d06524a46d",
+          "llvm-profdata": "187e333ac28bd63a877826cd8286b2e2ec0bc19d9090489acae3a7748c49261162f1f0e5f27e8ee0ef759ba67f603cd0a674334b4bf8623d06a1493effa8e0fa"
+        },
+        "windows-arm64": {
+          "llvm-cov": "95cb1e97e2779d78e2f5e1a6004587b8046cd28773482fabf4fba68e906fd52437d6d080a19527060a322c9582c9328a2ad72ef469f2426e853ae3fd3ad0a962",
+          "llvm-profdata": "92afbd0d347a6d6824ae446e5bb8d7b64185c8c06632c7a97c15225ec4bc9bde6e3ed474d39c20ec73c64a1b90409e9802cb1e7decfed6a8f3bfa9ef09baed8f"
+        }
+      }
+    },
     "23.1.7": {
       "tag": "llvm-23.1.7",
       "license": "4a3325224ec2c86de08cf6f9320f1c95a6de061e45b53841df8fcab755d77341c27e0e064e4330d096b413c4fbb5310362b2f6c9b5c60e907bdceb2ff9b956d0",
